@@ -1,0 +1,71 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Skin Clinic",
+    "theme_version": "1.0.0",
+    "theme_author": "Skin—Clinic",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_black",
+        "label": "Text",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Surface",
+        "default": "#f7f7f7"
+      },
+      {
+        "type": "color",
+        "id": "color_line",
+        "label": "Border",
+        "default": "#e3e3e3"
+      },
+      {
+        "type": "color",
+        "id": "color_gray",
+        "label": "Secondary text",
+        "default": "#666666"
+      },
+      {
+        "type": "color",
+        "id": "color_red",
+        "label": "Sale",
+        "default": "#bd1715"
+      }
+    ]
+  },
+  {
+    "name": "Typography and shape",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_body",
+        "label": "Typeface",
+        "default": "inter_n4"
+      },
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "Corner radius",
+        "default": 8,
+        "min": 0,
+        "max": 24,
+        "step": 1
+      }
+    ]
+  }
+]

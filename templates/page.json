@@ -1,0 +1,343 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "exclude_handles": "about-us,contact-us,faq,design-system,checkout,privacy-policy,return-policy,shipping-policy,terms-of-service,cookies-settings"
+      }
+    },
+    "aboutushero": {
+      "type": "image-hero",
+      "settings": {
+        "fallback": "imgImageWrapper.jpg",
+        "eyebrow": "Our story",
+        "heading": "Nature’s finest for your skin",
+        "body": "<p>We believe skincare should be simple, natural and effective.</p>",
+        "primary_heading": true,
+        "only_page": "about-us"
+      }
+    },
+    "aboutusingredients": {
+      "type": "image-text",
+      "settings": {
+        "fallback": "imgImage6.jpg",
+        "eyebrow": "Our ingredients",
+        "heading": "What sets us apart",
+        "link": "/collections/all",
+        "button": "Shop all",
+        "only_page": "about-us"
+      }
+    },
+    "aboutuscommitment": {
+      "type": "image-text",
+      "settings": {
+        "fallback": "imgImage8.jpg",
+        "eyebrow": "Our commitment",
+        "heading": "Our promise to you",
+        "link": "/pages/faq",
+        "button": "Learn more",
+        "reverse": true,
+        "only_page": "about-us"
+      }
+    },
+    "contactushero": {
+      "type": "image-hero",
+      "settings": {
+        "fallback": "imgImageWrapper.jpg",
+        "heading": "Contact us",
+        "primary_heading": true,
+        "only_page": "contact-us"
+      }
+    },
+    "contactusmain": {
+      "type": "contact-page",
+      "settings": {
+        "only_page": "contact-us"
+      }
+    },
+    "faqmain": {
+      "type": "faq-page",
+      "settings": {
+        "only_page": "faq"
+      },
+      "blocks": {
+        "group0": {
+          "type": "group",
+          "settings": {
+            "heading": "General"
+          }
+        },
+        "question0": {
+          "type": "question",
+          "settings": {
+            "question": "How long will my order take?",
+            "answer": "<p>Our orders are processed within 1–2 business days and delivered in 3–5 business days.</p>",
+            "open": true
+          }
+        },
+        "question1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return an opened product?",
+            "answer": "<p>Yes. If you aren't satisfied, contact us within 30 days and we'll arrange a return.</p>",
+            "open": false
+          }
+        },
+        "question2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I track my order?",
+            "answer": "<p>You'll receive a tracking link by email as soon as your order ships.</p>",
+            "open": false
+          }
+        },
+        "question3": {
+          "type": "question",
+          "settings": {
+            "question": "Is my information secure?",
+            "answer": "<p>Yes. We use encrypted checkout and never share your details with third parties.</p>",
+            "open": false
+          }
+        },
+        "question4": {
+          "type": "question",
+          "settings": {
+            "question": "Are your products cruelty free?",
+            "answer": "<p>All Skin—Clinic formulas are cruelty free and never tested on animals.</p>",
+            "open": false
+          }
+        },
+        "group5": {
+          "type": "group",
+          "settings": {
+            "heading": "Shipping & returns"
+          }
+        },
+        "question5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use these products while pregnant?",
+            "answer": "<p>We recommend checking with your healthcare provider before introducing new skincare.</p>",
+            "open": false
+          }
+        },
+        "question6": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>We currently ship to the United States, United Kingdom and Nigeria.</p>",
+            "open": false
+          }
+        },
+        "question7": {
+          "type": "question",
+          "settings": {
+            "question": "How should I store my products?",
+            "answer": "<p>Store in a cool, dry place away from direct sunlight.</p>",
+            "open": false
+          }
+        },
+        "question8": {
+          "type": "question",
+          "settings": {
+            "question": "What payment methods do you accept?",
+            "answer": "<p>We accept Visa, Mastercard, Amex, PayPal, Shop Pay and Apple Pay.</p>",
+            "open": false
+          }
+        },
+        "group9": {
+          "type": "group",
+          "settings": {
+            "heading": "Account"
+          }
+        },
+        "question9": {
+          "type": "question",
+          "settings": {
+            "question": "How do I change my address?",
+            "answer": "<p>Sign in to your account and update your default address at any time.</p>",
+            "open": false
+          }
+        },
+        "question10": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer gift cards?",
+            "answer": "<p>Yes. Digital gift cards are available in the shop.</p>",
+            "open": false
+          }
+        },
+        "question11": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Use the contact form and our team will reply within one business day.</p>",
+            "open": false
+          }
+        },
+        "question12": {
+          "type": "question",
+          "settings": {
+            "question": "Do you have a physical store?",
+            "answer": "<p>We are an online-only brand.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "group0",
+        "question0",
+        "question1",
+        "question2",
+        "question3",
+        "question4",
+        "group5",
+        "question5",
+        "question6",
+        "question7",
+        "question8",
+        "group9",
+        "question9",
+        "question10",
+        "question11",
+        "question12"
+      ]
+    },
+    "designsystemmain": {
+      "type": "design-system",
+      "settings": {
+        "only_page": "design-system"
+      },
+      "blocks": {
+        "black": {
+          "type": "color",
+          "settings": {
+            "label": "Text",
+            "theme_setting": "color_black"
+          }
+        },
+        "background": {
+          "type": "color",
+          "settings": {
+            "label": "Background",
+            "theme_setting": "color_background"
+          }
+        },
+        "surface": {
+          "type": "color",
+          "settings": {
+            "label": "Surface",
+            "theme_setting": "color_surface"
+          }
+        },
+        "line": {
+          "type": "color",
+          "settings": {
+            "label": "Border",
+            "theme_setting": "color_line"
+          }
+        },
+        "gray": {
+          "type": "color",
+          "settings": {
+            "label": "Secondary text",
+            "theme_setting": "color_gray"
+          }
+        },
+        "red": {
+          "type": "color",
+          "settings": {
+            "label": "Sale",
+            "theme_setting": "color_red"
+          }
+        }
+      },
+      "block_order": [
+        "black",
+        "background",
+        "surface",
+        "line",
+        "gray",
+        "red"
+      ]
+    },
+    "checkoutmain": {
+      "type": "checkout-page",
+      "settings": {
+        "only_page": "checkout"
+      }
+    },
+    "legalpage": {
+      "type": "legal-page",
+      "settings": {
+        "only_page": "privacy-policy,return-policy,shipping-policy,terms-of-service,cookies-settings"
+      }
+    },
+    "instagramfeed": {
+      "type": "instagram-feed",
+      "settings": {
+        "only_page": "about-us,contact-us"
+      },
+      "blocks": {
+        "photo0": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgHoverFalse.jpg"
+          }
+        },
+        "photo1": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage.jpg"
+          }
+        },
+        "photo2": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage1.jpg"
+          }
+        },
+        "photo3": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage2.jpg"
+          }
+        },
+        "photo4": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "photo0",
+        "photo1",
+        "photo2",
+        "photo3",
+        "photo4"
+      ]
+    },
+    "emailsignup": {
+      "type": "email-signup",
+      "settings": {
+        "fallback": "imgImageWrapper1.jpg",
+        "only_page": "about-us,contact-us,faq,privacy-policy,return-policy,shipping-policy,terms-of-service,cookies-settings"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "aboutushero",
+    "aboutusingredients",
+    "aboutuscommitment",
+    "contactushero",
+    "contactusmain",
+    "faqmain",
+    "designsystemmain",
+    "checkoutmain",
+    "legalpage",
+    "instagramfeed",
+    "emailsignup"
+  ]
+}

@@ -1,0 +1,134 @@
+{% assign visible_pages = section.settings.only_page | split: ',' %}
+{% if section.settings.only_page == blank or visible_pages contains page.handle %}
+{% assign config = section.settings %}
+<section class="section split-section">
+  <div class="container split-container{% if config.reverse %} reverse{% endif %}">
+    {% capture media_markup %}
+      {% if config.image != blank or config.fallback != blank and config.fallback != 'none' %}
+        <div class="split-media">{% render 'theme-image', image: config.image, asset: config.fallback, alt: config.alt, class: 'split-image', loading: 'lazy' %}</div>
+      {% endif %}
+    {% endcapture %}
+    {% unless config.reverse %}{{ media_markup }}{% endunless %}
+    <div class="split-content">
+      {% if config.eyebrow != blank %}<p class="eyebrow">{{ config.eyebrow | escape }}</p>{% endif %}
+      <h2 class="h2">{{ config.heading | escape }}</h2>
+      {% if config.body != blank %}<div class="rte">{{ config.body }}</div>{% endif %}
+      {% assign target = config.link | default: config.product.url %}
+      {% if target != blank and config.button != blank %}<a class="btn btn-outline" href="{{ target }}">{{ config.button | escape }}</a>{% endif %}
+    </div>
+    {% if config.reverse %}{{ media_markup }}{% endif %}
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Bundled image",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "imgImage4.jpg",
+          "label": "Cream application"
+        },
+        {
+          "value": "imgImage5.jpg",
+          "label": "Serum dropper"
+        },
+        {
+          "value": "imgImage6.jpg",
+          "label": "Lotion application"
+        },
+        {
+          "value": "imgImage7.jpg",
+          "label": "Face mask"
+        },
+        {
+          "value": "imgImage8.jpg",
+          "label": "Skincare routine"
+        },
+        {
+          "value": "imgImage9.jpg",
+          "label": "Face mask close-up"
+        },
+        {
+          "value": "imgImage10.jpg",
+          "label": "Skincare texture"
+        },
+        {
+          "value": "imgImage11.jpg",
+          "label": "Essence"
+        },
+        {
+          "value": "imgImage12.jpg",
+          "label": "Gift card"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Image with text"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Button product"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Custom button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Image on right",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "only_page",
+      "label": "Limit to these page handles"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with text"
+    }
+  ]
+}
+{% endschema %}

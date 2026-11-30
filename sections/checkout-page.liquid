@@ -1,0 +1,46 @@
+{% assign visible_pages = section.settings.only_page | split: ',' %}
+{% if section.settings.only_page == blank or visible_pages contains page.handle %}
+<section class="section">
+  <div class="container narrow">
+    <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+    {% if cart.item_count > 0 %}
+      {% form 'cart', cart %}
+        <button class="btn btn-dark" type="submit" name="checkout">{{ section.settings.button | escape }}</button>
+      {% endform %}
+    {% else %}
+      <p>{{ section.settings.empty | escape }}</p>
+      <a class="btn btn-outline" href="{{ routes.cart_url }}">View bag</a>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Continue to checkout",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Checkout"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Continue to checkout"
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "label": "Empty message",
+      "default": "Your bag is empty."
+    },
+    {
+      "type": "text",
+      "id": "only_page",
+      "label": "Limit to these page handles"
+    }
+  ]
+}
+{% endschema %}

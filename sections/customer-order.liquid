@@ -1,0 +1,25 @@
+<section class="section"><div class="container narrow">
+  <h1 class="h1">{{ order.name | escape }}</h1>
+  <p>{{ order.created_at | date: '%b %d, %Y' }} · {{ order.financial_status_label | escape }} · {{ order.fulfillment_status_label | escape }}</p>
+  {% for item in order.line_items %}<div class="summary-row"><span>{{ item.title | escape }} × {{ item.quantity }}</span><span>{{ item.final_line_price | money }}</span></div>{% endfor %}
+  <div class="summary-row"><strong>{{ section.settings.label | escape }}</strong><strong>{{ order.total_price | money }}</strong></div>
+  <a class="btn btn-outline" href="{{ routes.account_url }}">Back to account</a>
+</div></section>
+{% schema %}
+{
+  "name": "Customer order",
+  "enabled_on": {
+    "templates": [
+      "customers/order"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Total label",
+      "default": "Total"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+{% assign visible_pages = section.settings.only_page | split: ',' %}
+{% if section.settings.only_page == blank or visible_pages contains page.handle %}
+{% assign config = section.settings %}
+<section class="newsletter-section">
+  <div class="newsletter-media">
+    {% render 'theme-image', image: config.image, asset: config.fallback, alt: config.alt, class: 'newsletter-image', loading: 'lazy' %}
+    <div class="newsletter-overlay"></div>
+  </div>
+  <div class="newsletter-content">
+    <h2 class="newsletter-title">{{ config.heading | escape | newline_to_br }}</h2>
+    {{ config.body }}
+    {% assign form_id = 'Newsletter-' | append: section.id %}
+    {% form 'customer', id: form_id, class: 'newsletter-form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {% if form.posted_successfully? %}
+        <p role="status">{{ config.success | escape }}</p>
+      {% else %}
+        {{ form.errors | default_errors }}
+        <input type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" placeholder="{{ config.placeholder | escape }}" aria-label="Email address" required>
+        <button type="submit" aria-label="Subscribe"><span aria-hidden="true">→</span></button>
+      {% endif %}
+    {% endform %}
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Email signup",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Bundled image",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "imgHero.jpg",
+          "label": "Homepage hero"
+        },
+        {
+          "value": "imgImageWrapper.jpg",
+          "label": "Essence scene"
+        },
+        {
+          "value": "imgImageWrapper1.jpg",
+          "label": "Newsletter scene"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Subscribe for\nexclusive deals"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>Be the first to know about new products, special offers, and skincare tips.</p>"
+    },
+    {
+      "type": "text",
+      "id": "placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email address"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Confirmation",
+      "default": "Thanks for subscribing."
+    },
+    {
+      "type": "text",
+      "id": "only_page",
+      "label": "Limit to these page handles"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Email signup"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+.env
+.env.*
+.shopify/
+node_modules/
+*.zip
+Thumbs.db
+.DS_Store

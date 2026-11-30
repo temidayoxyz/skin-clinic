@@ -1,0 +1,157 @@
+{% assign source = section.settings.blog %}
+{% if source.articles.size > 0 or section.blocks.size > 0 or request.design_mode %}
+  <section class="section journal-section">
+    <div class="container">
+      <div class="section-head"><h2 class="h2">{{ section.settings.heading | escape }}</h2></div>
+      <div class="journal-grid">
+        {% if source.articles.size > 0 %}
+          {% for item in source.articles limit: section.settings.limit %}
+            {% render 'journal-card', article: item, show_tags: section.settings.show_tags, link_label: section.settings.link_label %}
+          {% endfor %}
+        {% else %}
+          {% for block in section.blocks %}
+            <div {{ block.shopify_attributes }}>
+              {% if block.settings.article %}
+                {% render 'journal-card', article: block.settings.article, show_tags: section.settings.show_tags, link_label: section.settings.link_label %}
+              {% else %}
+                <article class="article-card">
+                  {% render 'theme-image', image: block.settings.image, asset: block.settings.fallback, alt: block.settings.alt %}
+                  {% if section.settings.show_tags and block.settings.tags != blank %}
+                    {% assign tags = block.settings.tags | split: ',' %}
+                    <div class="article-badges">{% for tag in tags %}<span class="badge-muted">{{ tag | strip | escape }}</span>{% endfor %}</div>
+                  {% endif %}
+                  <h3>{{ block.settings.title | escape }}</h3>
+                </article>
+              {% endif %}
+            </div>
+          {% else %}<p>Select a blog with published articles.</p>{% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{
+  "name": "Featured journal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "From the journal"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Maximum articles",
+      "default": 3,
+      "min": 2,
+      "max": 9,
+      "step": 1
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tags",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Article link label",
+      "default": "Read more"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Editor’s pick",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Article"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "tags",
+          "label": "Tags, separated by commas"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Bundled image",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "imgImage4.jpg",
+              "label": "Cream application"
+            },
+            {
+              "value": "imgImage5.jpg",
+              "label": "Serum dropper"
+            },
+            {
+              "value": "imgImage6.jpg",
+              "label": "Lotion application"
+            },
+            {
+              "value": "imgImage7.jpg",
+              "label": "Face mask"
+            },
+            {
+              "value": "imgImage8.jpg",
+              "label": "Skincare routine"
+            },
+            {
+              "value": "imgImage9.jpg",
+              "label": "Face mask close-up"
+            },
+            {
+              "value": "imgImage10.jpg",
+              "label": "Skincare texture"
+            },
+            {
+              "value": "imgImage11.jpg",
+              "label": "Essence"
+            },
+            {
+              "value": "imgImage12.jpg",
+              "label": "Gift card"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured journal"
+    }
+  ]
+}
+{% endschema %}

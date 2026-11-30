@@ -1,0 +1,20 @@
+{% doc %}
+  Renders editable address fields for a legacy customer account.
+  @param {address} address - Address to edit
+  @param {string} form_id - Unique form identifier
+{% enddoc %}
+{% assign prefix = 'Address-' | append: form_id %}
+{% form 'customer_address', address, id: prefix %}
+  {{ form.errors | default_errors }}
+  <div class="field"><label for="{{ prefix }}-first">First name</label><input id="{{ prefix }}-first" autocomplete="given-name" name="address[first_name]" value="{{ form.first_name | escape }}"></div>
+  <div class="field"><label for="{{ prefix }}-last">Last name</label><input id="{{ prefix }}-last" autocomplete="family-name" name="address[last_name]" value="{{ form.last_name | escape }}"></div>
+  <div class="field"><label for="{{ prefix }}-line1">Address</label><input id="{{ prefix }}-line1" autocomplete="address-line1" name="address[address1]" value="{{ form.address1 | escape }}" required></div>
+  <div class="field"><label for="{{ prefix }}-line2">Apartment, suite, or unit</label><input id="{{ prefix }}-line2" autocomplete="address-line2" name="address[address2]" value="{{ form.address2 | escape }}"></div>
+  <div class="field"><label for="{{ prefix }}-city">City</label><input id="{{ prefix }}-city" autocomplete="address-level2" name="address[city]" value="{{ form.city | escape }}"></div>
+  <div class="field"><label for="{{ prefix }}-province">State or province</label><input id="{{ prefix }}-province" autocomplete="address-level1" name="address[province]" value="{{ form.province | escape }}"></div>
+  <div class="field"><label for="{{ prefix }}-country">Country or region</label><select id="{{ prefix }}-country" autocomplete="country-name" name="address[country]">{% if form.country != blank %}<option selected>{{ form.country | escape }}</option>{% endif %}{{ all_country_option_tags }}</select></div>
+  <div class="field"><label for="{{ prefix }}-zip">Postal code</label><input id="{{ prefix }}-zip" autocomplete="postal-code" name="address[zip]" value="{{ form.zip | escape }}"></div>
+  <div class="field"><label for="{{ prefix }}-phone">Phone</label><input id="{{ prefix }}-phone" autocomplete="tel" type="tel" name="address[phone]" value="{{ form.phone | escape }}"></div>
+  <p><label>{{ form.set_as_default_checkbox }} Set as default address</label></p>
+  <button class="btn btn-dark" type="submit">Save address</button>
+{% endform %}

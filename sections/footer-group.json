@@ -1,0 +1,60 @@
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {},
+      "blocks": {
+        "products": {
+          "type": "column",
+          "settings": {
+            "heading": "Products",
+            "label_1": "Creams",
+            "link_1": "/search?type=product&q=cream",
+            "label_2": "Serums",
+            "link_2": "/search?type=product&q=serum",
+            "label_3": "Lotions",
+            "link_3": "/search?type=product&q=lotion",
+            "label_4": "Shop all",
+            "link_4": "/collections/all"
+          }
+        },
+        "support": {
+          "type": "column",
+          "settings": {
+            "heading": "Support",
+            "label_1": "FAQs",
+            "link_1": "/pages/faq",
+            "label_2": "Return policy",
+            "link_2": "/pages/return-policy",
+            "label_3": "Shipping policy",
+            "link_3": "/pages/shipping-policy",
+            "label_4": "Contact us",
+            "link_4": "/pages/contact-us"
+          }
+        },
+        "company": {
+          "type": "column",
+          "settings": {
+            "heading": "Company",
+            "label_1": "About us",
+            "link_1": "/pages/about-us",
+            "label_2": "Journal",
+            "link_2": "/blogs/journal",
+            "label_3": "Contact us",
+            "link_3": "/pages/contact-us"
+          }
+        }
+      },
+      "block_order": [
+        "products",
+        "support",
+        "company"
+      ]
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

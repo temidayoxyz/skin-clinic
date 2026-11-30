@@ -1,0 +1,31 @@
+<section class="section"><div class="container narrow"><h1 class="h1">{{ section.settings.heading | escape }}</h1>{{ section.settings.body }}<a class="btn btn-dark" href="{{ section.settings.link | default: routes.root_url }}">{{ section.settings.button | escape }}</a></div></section>
+{% schema %}
+{
+  "name": "Page not found",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Page not found"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text",
+      "default": "<p>The page you’re looking for may have moved.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label",
+      "default": "Back to home"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    }
+  ]
+}
+{% endschema %}

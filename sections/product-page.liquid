@@ -1,0 +1,235 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign selected_media = current_variant.featured_media | default: product.featured_media
+  assign product_form_id = 'ProductForm-' | append: section.id
+%}
+<section class="section product-page" data-product-section>
+  <div class="container">
+    {% if section.settings.show_breadcrumb %}
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ routes.root_url }}">Home</a><span>/</span>
+        <a href="{{ collection.url | default: section.settings.shop_url | default: routes.all_products_collection_url }}">{{ collection.title | default: section.settings.shop_label | escape }}</a><span>/</span>
+        <span>{{ product.title | escape }}</span>
+      </nav>
+    {% endif %}
+    <div class="product-layout">
+      <div class="product-gallery">
+        {% if product.media.size > 0 %}
+          <div class="gallery-main">
+            {% for media in product.media %}
+              <div data-media-panel="{{ media.id }}"{% unless media.id == selected_media.id %} hidden{% endunless %} id="Media-{{ section.id }}-{{ media.id }}">
+                {% if media.media_type == 'image' %}
+                  {{ media.preview_image | image_url: width: 1400 | image_tag: widths: '360, 540, 720, 1000, 1400', sizes: '(min-width: 750px) 50vw, 100vw', class: 'gallery-image', alt: media.alt }}
+                {% else %}
+                  {{ media | media_tag: image_size: '1000x', controls: true }}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+          {% if product.media.size > 1 %}
+            <div class="gallery-thumbs" aria-label="Product media">
+              {% for media in product.media %}
+                <button type="button" data-media-button="{{ media.id }}" aria-controls="Media-{{ section.id }}-{{ media.id }}" aria-pressed="{% if media.id == selected_media.id %}true{% else %}false{% endif %}" aria-label="{{ media.alt | default: 'Media' | escape }} {{ forloop.index }}">
+                  {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', class: 'gallery-thumb', alt: '' }}
+                </button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% else %}
+          {{ 'product-1' | placeholder_svg_tag: 'product-placeholder' }}
+        {% endif %}
+      </div>
+      <div class="product-details">
+        {% for block in section.blocks %}
+          {% case block.type %}
+            {% when 'eyebrow' %}
+              {% assign eyebrow = block.settings.text %}
+              {% if block.settings.use_vendor %}{% assign eyebrow = product.vendor %}{% endif %}
+              {% if eyebrow != blank %}<p class="eyebrow" {{ block.shopify_attributes }}>{{ eyebrow | escape }}</p>{% endif %}
+            {% when 'title' %}
+              <h1 class="h1" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+            {% when 'price' %}
+              <div class="product-price h2" aria-live="polite" {{ block.shopify_attributes }}>
+                <s data-variant-compare{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+                <span data-variant-price>{{ current_variant.price | money }}</span>
+              </div>
+            {% when 'description' %}
+              {% if product.description != blank %}<div class="product-description rte" {{ block.shopify_attributes }}>{{ product.description }}</div>{% endif %}
+            {% when 'buy' %}
+              <div {{ block.shopify_attributes }}>
+                {% form 'product', product, id: product_form_id, class: 'product-form' %}
+                  {% if product.has_only_default_variant %}
+                    <input type="hidden" name="id" value="{{ current_variant.id }}">
+                  {% else %}
+                    <div class="field variant-picker">
+                      <label for="Variant-{{ section.id }}">{{ block.settings.variant_label | escape }}</label>
+                      <select name="id" id="Variant-{{ section.id }}" data-variant-select>
+                        {% for variant in product.variants %}
+                          {% assign compare_price = '' %}
+                          {% if variant.compare_at_price > variant.price %}{% assign compare_price = variant.compare_at_price | money %}{% endif %}
+                          <option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}" data-compare="{{ compare_price | escape }}" data-available="{{ variant.available }}" data-media="{{ variant.featured_media.id }}"{% if variant.id == current_variant.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                            {{ variant.title | escape }}{% unless variant.available %} — Sold out{% endunless %}
+                          </option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  {% endif %}
+                  {% if block.settings.show_quantity %}
+                    <div class="field product-quantity"><label for="Quantity-{{ section.id }}">Quantity</label><input id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" step="1"></div>
+                  {% endif %}
+                  <button class="btn btn-dark add-to-cart" type="submit" name="add" data-add-to-cart data-add-label="{{ block.settings.add_label | escape }}" data-sold-label="{{ block.settings.sold_label | escape }}"{% unless current_variant.available %} disabled{% endunless %}>
+                    {% if current_variant.available %}{{ block.settings.add_label | escape }}{% else %}{{ block.settings.sold_label | escape }}{% endif %}
+                  </button>
+                  {% if block.settings.dynamic_checkout %}{{ form | payment_button }}{% endif %}
+                {% endform %}
+              </div>
+            {% when 'accordion' %}
+              <div class="accordions" {{ block.shopify_attributes }}>
+                <details{% if block.settings.start_open %} open{% endif %}>
+                  <summary>{{ block.settings.title | escape }} <span aria-hidden="true">+</span></summary>
+                  <div class="rte">{{ block.settings.body }}{{ block.settings.page.content }}</div>
+                </details>
+              </div>
+            {% when '@app' %}
+              {% render block %}
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product information",
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop link title",
+      "default": "All products"
+    },
+    {
+      "type": "url",
+      "id": "shop_url",
+      "label": "Shop link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "eyebrow",
+      "name": "Eyebrow",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_vendor",
+          "label": "Use product vendor",
+          "default": true
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "description",
+      "name": "Product description",
+      "settings": [],
+      "limit": 1
+    },
+    {
+      "type": "buy",
+      "name": "Variant and buy buttons",
+      "settings": [
+        {
+          "type": "text",
+          "id": "variant_label",
+          "label": "Variant label",
+          "default": "Options"
+        },
+        {
+          "type": "text",
+          "id": "add_label",
+          "label": "Add to bag label",
+          "default": "Add to bag"
+        },
+        {
+          "type": "text",
+          "id": "sold_label",
+          "label": "Sold out label",
+          "default": "Sold out"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_quantity",
+          "label": "Show quantity",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "dynamic_checkout",
+          "label": "Show accelerated checkout",
+          "default": false
+        }
+      ],
+      "limit": 1
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Details"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Content"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Page to show"
+        },
+        {
+          "type": "checkbox",
+          "id": "start_open",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,127 @@
+<section class="section cart-page">
+  <div class="container">
+    <h1 class="h1 cart-title">{{ section.settings.heading | escape }}</h1>
+    {% assign continue_url = section.settings.continue_url | default: routes.all_products_collection_url %}
+    {% if cart.item_count > 0 %}
+      {% form 'cart', cart, class: 'cart-layout' %}
+        <div class="cart-items">
+          {{ form.errors | default_errors }}
+          {% for item in cart.items %}
+            <div class="cart-item">
+              {% if item.image %}
+                {{ item.image | image_url: width: 360 | image_tag: loading: 'lazy', class: 'cart-item-image', alt: item.product.title }}
+              {% endif %}
+              <div class="cart-item-info">
+                <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {% unless item.product.has_only_default_variant %}<p class="muted">{{ item.variant.title | escape }}</p>{% endunless %}
+                {% if item.selling_plan_allocation %}<p class="muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}
+                {% for property in item.properties %}
+                  {% assign first = property.first | slice: 0 %}
+                  {% if property.last != blank and first != '_' %}<p>{{ property.first | escape }} {{ property.last | escape }}</p>{% endif %}
+                {% endfor %}
+                <label class="qty">
+                  Quantity
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" step="1" aria-label="Quantity for {{ item.product.title | escape }}">
+                </label>
+              </div>
+              <div class="cart-item-price">{{ item.final_line_price | money }}</div>
+              <a class="cart-remove muted" href="{{ item.url_to_remove }}">Remove</a>
+            </div>
+          {% endfor %}
+          <button class="btn btn-outline cart-update" type="submit" name="update">{{ section.settings.update_label | escape }}</button>
+        </div>
+        <aside class="order-summary">
+          <h2 class="h3">{{ section.settings.summary_title | escape }}</h2>
+          <div class="summary-row"><span>Subtotal</span><span>{{ cart.items_subtotal_price | money }}</span></div>
+          {% for discount in cart.cart_level_discount_applications %}
+            <div class="summary-row"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></div>
+          {% endfor %}
+          <div class="summary-row total"><span>Total</span><span>{{ cart.total_price | money_with_currency }}</span></div>
+          <p>{{ section.settings.checkout_note | escape }}</p>
+          {% if section.settings.show_note %}
+            <div class="field"><label for="CartNote-{{ section.id }}">Order note</label><textarea name="note" id="CartNote-{{ section.id }}" rows="3">{{ cart.note | escape }}</textarea></div>
+          {% endif %}
+          <button class="btn btn-dark" type="submit" name="checkout">{{ section.settings.checkout_label | escape }}</button>
+          {% if section.settings.show_payments and shop.enabled_payment_types.size > 0 %}
+            <ul class="payments" aria-label="Accepted payment methods">
+              {% for payment in shop.enabled_payment_types %}<li>{{ payment | payment_type_svg_tag }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </aside>
+      {% endform %}
+    {% else %}
+      <p class="empty-cart">{{ section.settings.empty_text | escape }} <a href="{{ continue_url }}">{{ section.settings.continue_label | escape }}</a></p>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Shopping bag",
+  "enabled_on": {
+    "templates": [
+      "cart"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your bag"
+    },
+    {
+      "type": "text",
+      "id": "summary_title",
+      "label": "Summary heading",
+      "default": "Order summary"
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty bag message",
+      "default": "Your bag is empty."
+    },
+    {
+      "type": "text",
+      "id": "continue_label",
+      "label": "Continue shopping label",
+      "default": "Continue shopping"
+    },
+    {
+      "type": "url",
+      "id": "continue_url",
+      "label": "Continue shopping link"
+    },
+    {
+      "type": "text",
+      "id": "checkout_label",
+      "label": "Checkout button",
+      "default": "Checkout"
+    },
+    {
+      "type": "text",
+      "id": "update_label",
+      "label": "Update button",
+      "default": "Update bag"
+    },
+    {
+      "type": "text",
+      "id": "checkout_note",
+      "label": "Checkout note",
+      "default": "Shipping and any applicable taxes are confirmed at checkout."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_note",
+      "label": "Show order note field",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show available payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

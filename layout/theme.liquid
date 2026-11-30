@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+    <title>{{ page_title | default: shop.name | escape }}</title>
+    {{ content_for_header }}
+    {% if settings.type_body.system? == false %}
+      {% style %}{{ settings.type_body | font_face: font_display: 'swap' }}{% endstyle %}
+    {% endif %}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+    {{ 'pages.css' | asset_url | stylesheet_tag }}
+    {% style %}
+      body {
+        --black: {{ settings.color_black }};
+        --white: {{ settings.color_background }};
+        --gray-1: {{ settings.color_surface }};
+        --gray-2: {{ settings.color_line }};
+        --gray-3: {{ settings.color_gray }};
+        --red: {{ settings.color_red }};
+        --radius: {{ settings.radius }}px;
+        font-family: {{ settings.type_body.family }}, {{ settings.type_body.fallback_families }};
+      }
+    {% endstyle %}
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+  </head>
+  <body class="template-{{ template.name }}">
+    <a class="skip-link" href="#MainContent">Skip to content</a>
+    {% sections 'header-group' %}
+    <main id="MainContent" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+  </body>
+</html>

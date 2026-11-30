@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "search-page",
+      "settings": {}
+    },
+    "bestsellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Explore the collection",
+        "collection": "skin-clinic"
+      }
+    },
+    "newsletter": {
+      "type": "email-signup",
+      "settings": {
+        "fallback": "imgImageWrapper1.jpg"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bestsellers",
+    "newsletter"
+  ]
+}

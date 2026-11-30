@@ -1,0 +1,60 @@
+<section class="section journal-page">
+  <div class="container">
+    <h1 class="h1 journal-title">{{ section.settings.heading | default: blog.title | escape }}</h1>
+    {% paginate blog.articles by section.settings.per_page %}
+      <div class="journal-grid journal-listing">
+        {% for item in blog.articles %}
+          {% render 'journal-card', article: item, show_tags: section.settings.show_tags, link_label: section.settings.link_label %}
+        {% else %}
+          <p>{{ section.settings.empty | escape }}</p>
+        {% endfor %}
+      </div>
+      {% if paginate.pages > 1 %}<nav class="pagination" aria-label="Journal pages">{{ paginate | default_pagination }}</nav>{% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Journal articles",
+  "enabled_on": {
+    "templates": [
+      "blog"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your guide to natural skincare wisdom"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Articles per page",
+      "default": 12,
+      "min": 6,
+      "max": 24,
+      "step": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show tags",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Article link label",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "empty",
+      "label": "Empty message",
+      "default": "No articles have been published yet."
+    }
+  ]
+}
+{% endschema %}

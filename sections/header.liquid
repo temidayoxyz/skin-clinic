@@ -1,0 +1,73 @@
+<header class="site-header">
+  <div class="header-inner container">
+    <nav class="header-nav" aria-label="Main menu">
+      {% render 'navigation-links', menu: section.settings.menu, blocks: section.blocks, editable: true %}
+    </nav>
+    <a class="header-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {% if section.settings.logo %}
+        {{ section.settings.logo | image_url: width: 360 | image_tag: alt: shop.name }}
+      {% else %}
+        <img src="{{ 'imgColorDark.svg' | asset_url }}" width="160" height="24" alt="{{ shop.name | escape }}">
+      {% endif %}
+    </a>
+    <div class="header-actions">
+      {% if section.settings.show_account %}<a href="{{ routes.account_url }}" aria-label="Account">Account</a>{% endif %}
+      <a href="{{ routes.search_url }}" class="header-search">Search
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.25" stroke="currentColor"/><path d="M11 11L14.5 14.5" stroke="currentColor"/></svg>
+      </a>
+      <a href="{{ routes.cart_url }}" aria-label="Bag, {{ cart.item_count }} items">Bag <span class="cart-count">{{ cart.item_count }}</span></a>
+    </div>
+    <button class="mobile-nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="MobileNav-{{ section.id }}"><span></span><span></span></button>
+  </div>
+  <nav class="mobile-nav" id="MobileNav-{{ section.id }}" aria-label="Mobile menu" hidden>
+    {% render 'navigation-links', menu: section.settings.menu, blocks: section.blocks %}
+    {% if section.settings.show_account %}<a href="{{ routes.account_url }}">Account</a>{% endif %}
+  </nav>
+</header>
+{% schema %}
+{
+  "name": "Header",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account link",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Navigation link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10
+}
+{% endschema %}

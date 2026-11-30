@@ -1,0 +1,63 @@
+{
+  "sections": {
+    "main": {
+      "type": "design-system",
+      "settings": {},
+      "blocks": {
+        "black": {
+          "type": "color",
+          "settings": {
+            "label": "Text",
+            "theme_setting": "color_black"
+          }
+        },
+        "background": {
+          "type": "color",
+          "settings": {
+            "label": "Background",
+            "theme_setting": "color_background"
+          }
+        },
+        "surface": {
+          "type": "color",
+          "settings": {
+            "label": "Surface",
+            "theme_setting": "color_surface"
+          }
+        },
+        "line": {
+          "type": "color",
+          "settings": {
+            "label": "Border",
+            "theme_setting": "color_line"
+          }
+        },
+        "gray": {
+          "type": "color",
+          "settings": {
+            "label": "Secondary text",
+            "theme_setting": "color_gray"
+          }
+        },
+        "red": {
+          "type": "color",
+          "settings": {
+            "label": "Sale",
+            "theme_setting": "color_red"
+          }
+        }
+      },
+      "block_order": [
+        "black",
+        "background",
+        "surface",
+        "line",
+        "gray",
+        "red"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,101 @@
+<section class="section collection-page">
+  <div class="container">
+    <header class="collection-head">
+      {% assign display_heading = collection.title %}
+      {% if collection.handle == section.settings.primary_collection.handle %}{% assign display_heading = section.settings.primary_heading | default: collection.title %}{% endif %}
+      <h1 class="h1">{{ section.settings.heading | default: display_heading | escape }}</h1>
+      {% if section.settings.show_count %}<p class="muted">{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</p>{% endif %}
+      {% if section.settings.show_description and collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}
+    </header>
+    {% assign filters_id = 'CollectionFilters-' | append: section.id %}
+    {% paginate collection.products by section.settings.per_page %}
+      <div class="collection-layout{% if section.settings.show_filters == false and section.settings.show_sort == false %} collection-layout-wide{% endif %}">
+        {% if section.settings.show_filters or section.settings.show_sort %}
+          {% render 'catalog-filters', collection: collection, form_id: filters_id, show_filters: section.settings.show_filters, show_sort: section.settings.show_sort %}
+        {% endif %}
+        <div class="collection-products">
+          <div class="product-grid three">
+            {% for item in collection.products %}
+              {% render 'product-card', product: item, show_badges: section.settings.show_badges %}
+            {% else %}
+              <p role="status">{{ section.settings.empty_text | escape }}</p>
+            {% endfor %}
+          </div>
+          {% if paginate.pages > 1 %}<nav class="pagination" aria-label="Product pages">{{ paginate | default_pagination }}</nav>{% endif %}
+        </div>
+      </div>
+    {% endpaginate %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Collection products",
+  "enabled_on": {
+    "templates": [
+      "collection"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading override"
+    },
+    {
+      "type": "collection",
+      "id": "primary_collection",
+      "label": "Collection with special heading"
+    },
+    {
+      "type": "text",
+      "id": "primary_heading",
+      "label": "Special heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show result count",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show collection filters",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "Show sorting",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_badges",
+      "label": "Show product badges",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "default": 12,
+      "min": 6,
+      "max": 36,
+      "step": 3
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty results message",
+      "default": "No products match these filters."
+    }
+  ]
+}
+{% endschema %}

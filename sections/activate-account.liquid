@@ -1,0 +1,28 @@
+<section class="section auth-page"><div class="container auth-box">
+  <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+  {% form 'activate_customer_password' %}
+    {{ form.errors | default_errors }}
+    <div class="field"><label for="ActivatePassword">Password</label><input id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required></div>
+    <div class="field"><label for="ActivateConfirm">Confirm password</label><input id="ActivateConfirm" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+    <button class="btn btn-dark" type="submit">Activate</button>
+    <button class="btn btn-outline" type="submit" name="decline">Decline invitation</button>
+  {% endform %}
+</div></section>
+{% schema %}
+{
+  "name": "Activate account",
+  "enabled_on": {
+    "templates": [
+      "customers/activate_account"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Activate your account"
+    }
+  ]
+}
+{% endschema %}

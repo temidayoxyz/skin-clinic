@@ -1,0 +1,15 @@
+{% doc %}
+  Displays a Shopify image or a bundled image.
+  @param {image} [image] - Merchant-selected image
+  @param {string} [asset] - Bundled fallback filename
+  @param {string} [alt] - Image description
+  @param {string} [class] - CSS class
+  @param {string} [loading] - Browser loading mode
+{% enddoc %}
+{% assign load_mode = loading | default: 'lazy' %}
+{% if image %}
+  {% assign description = image.alt | default: alt %}
+  {{ image | image_url: width: 2000 | image_tag: widths: '400, 640, 960, 1280, 1600, 2000', alt: description, class: class, loading: load_mode }}
+{% elsif asset != blank and asset != 'none' %}
+  <img src="{{ asset | asset_url }}" width="1200" height="1200" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ load_mode }}">
+{% endif %}

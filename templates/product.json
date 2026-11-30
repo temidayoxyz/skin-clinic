@@ -1,0 +1,121 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-page",
+      "settings": {
+        "shop_url": "/collections/all"
+      },
+      "blocks": {
+        "eyebrow": {
+          "type": "eyebrow",
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "buy": {
+          "type": "buy",
+          "settings": {}
+        },
+        "shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "body": "<p>Shipping options and applicable taxes are shown at checkout.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "eyebrow",
+        "title",
+        "price",
+        "description",
+        "buy",
+        "shipping"
+      ]
+    },
+    "routine": {
+      "type": "image-text",
+      "settings": {
+        "fallback": "imgImage6.jpg",
+        "heading": "Your daily glow routine",
+        "button": "Explore the collection",
+        "link": "/collections/all",
+        "reverse": true
+      }
+    },
+    "recommendations": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "You might also like",
+        "collection": "skin-clinic",
+        "exclude_current": true
+      }
+    },
+    "instagram": {
+      "type": "instagram-feed",
+      "settings": {},
+      "blocks": {
+        "photo0": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgHoverFalse.jpg"
+          }
+        },
+        "photo1": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage.jpg"
+          }
+        },
+        "photo2": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage1.jpg"
+          }
+        },
+        "photo3": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage2.jpg"
+          }
+        },
+        "photo4": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "photo0",
+        "photo1",
+        "photo2",
+        "photo3",
+        "photo4"
+      ]
+    },
+    "newsletter": {
+      "type": "email-signup",
+      "settings": {
+        "fallback": "imgImageWrapper1.jpg"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "routine",
+    "recommendations",
+    "instagram",
+    "newsletter"
+  ]
+}

@@ -1,0 +1,133 @@
+<section class="section tiles-section">
+  <div class="container tiles-grid">
+    {% for block in section.blocks %}
+      {% assign target = block.settings.link | default: block.settings.product.url %}
+      {% if target != blank %}<a class="tile{% if block.settings.light %} tile-light{% endif %}" href="{{ target }}" {{ block.shopify_attributes }}>
+      {% else %}<article class="tile{% if block.settings.light %} tile-light{% endif %}" {{ block.shopify_attributes }}>{% endif %}
+        {% render 'theme-image', image: block.settings.image, asset: block.settings.fallback, alt: block.settings.alt, class: 'tile-image', loading: 'lazy' %}
+        <div class="tile-content">
+          <h3>{{ block.settings.heading | escape }}</h3>
+          {% if block.settings.body != blank %}<div class="rte">{{ block.settings.body }}</div>{% endif %}
+          {% if target != blank and block.settings.button != blank %}<span class="btn {% if block.settings.light %}btn-outline{% else %}btn-glass{% endif %}">{{ block.settings.button | escape }}</span>{% endif %}
+        </div>
+      {% if target != blank %}</a>{% else %}</article>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Promotional tiles",
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Bundled image",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "imgImage4.jpg",
+              "label": "Cream application"
+            },
+            {
+              "value": "imgImage5.jpg",
+              "label": "Serum dropper"
+            },
+            {
+              "value": "imgImage6.jpg",
+              "label": "Lotion application"
+            },
+            {
+              "value": "imgImage7.jpg",
+              "label": "Face mask"
+            },
+            {
+              "value": "imgImage8.jpg",
+              "label": "Skincare routine"
+            },
+            {
+              "value": "imgImage9.jpg",
+              "label": "Face mask close-up"
+            },
+            {
+              "value": "imgImage10.jpg",
+              "label": "Skincare texture"
+            },
+            {
+              "value": "imgImage11.jpg",
+              "label": "Essence"
+            },
+            {
+              "value": "imgImage12.jpg",
+              "label": "Gift card"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Image description"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Promotion"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "button",
+          "label": "Button label"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked product"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        },
+        {
+          "type": "checkbox",
+          "id": "light",
+          "label": "Dark text",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Promotional tiles",
+      "blocks": [
+        {
+          "type": "tile"
+        },
+        {
+          "type": "tile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

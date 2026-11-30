@@ -1,0 +1,66 @@
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-head"><h2 class="h2">{{ section.settings.heading | escape }}</h2></div>
+    <div class="testimonial-grid">
+      {% for block in section.blocks %}
+        <figure class="testimonial" {{ block.shopify_attributes }}>
+          <figcaption class="muted">{{ block.settings.name | escape }}</figcaption>
+          <blockquote>{{ block.settings.quote | escape | newline_to_br }}</blockquote>
+          {% if block.settings.product != blank %}
+            <a class="testimonial-product" href="{{ block.settings.product.url }}">
+              {% if block.settings.product.featured_image %}{{ block.settings.product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+              <span><strong>{{ block.settings.product.title | escape }}</strong><small>View product</small></span>
+            </a>
+          {% endif %}
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Testimonials"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked product"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "quote"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

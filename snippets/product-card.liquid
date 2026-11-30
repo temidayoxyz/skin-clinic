@@ -1,0 +1,38 @@
+{% doc %}
+  Displays a product using its Shopify catalog image and price.
+  @param {product} product - The product to display
+  @param {boolean} [show_badges] - Whether to display sale and new badges
+{% enddoc %}
+{% if product != blank %}
+  {% liquid
+    assign variant = product.selected_or_first_available_variant
+    assign sale = false
+    if variant.compare_at_price > variant.price
+      assign sale = true
+    endif
+  %}
+  <div class="product-card">
+    <a class="product-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+      {% if product.featured_media.preview_image %}
+        {% assign image_alt = product.featured_media.alt | default: product.title %}
+        {{ product.featured_media.preview_image | image_url: width: 860 | image_tag: widths: '240, 360, 540, 720, 860', sizes: '(min-width: 1000px) 30vw, 50vw', loading: 'lazy', alt: image_alt }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'product-placeholder' }}
+      {% endif %}
+      {% if show_badges %}
+        {% if sale %}
+          <span class="badge badge-sale">−{{ variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price }}%</span>
+        {% elsif product.tags contains 'new' %}
+          <span class="badge">New</span>
+        {% endif %}
+      {% endif %}
+    </a>
+    <div class="product-info">
+      <a class="product-title" href="{{ product.url }}">{{ product.title | escape }}</a>
+      <div class="product-price">
+        {% if sale %}<s>{{ variant.compare_at_price | money }}</s>{% endif %}
+        <span>{% if product.price_varies %}From {% endif %}{{ product.price | money }}</span>
+      </div>
+    </div>
+  </div>
+{% endif %}

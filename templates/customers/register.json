@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "auth-page",
+      "settings": {
+        "heading": "Create account",
+        "button": "Create account"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

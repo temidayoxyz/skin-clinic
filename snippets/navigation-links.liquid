@@ -1,0 +1,26 @@
+{% doc %}
+  Renders Shopify menu links or the configured navigation blocks.
+  @param {linklist} menu - Selected Shopify navigation menu
+  @param {block[]} blocks - Fallback link blocks
+  @param {boolean} [editable] - Attach Shopify editor attributes
+{% enddoc %}
+{% if menu != blank %}
+  {% for link in menu.links %}
+    {% if link.links.size > 0 %}
+      <details class="nav-dropdown">
+        <summary>{{ link.title | escape }}</summary>
+        <div><a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% for child in link.links %}
+          <a href="{{ child.url }}">{{ child.title | escape }}</a>
+          {% for grandchild in child.links %}<a class="nav-child" href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a>{% endfor %}
+        {% endfor %}</div>
+      </details>
+    {% else %}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% for block in blocks %}
+    {% if block.settings.url != blank %}<a href="{{ block.settings.url }}"{% if editable %} {{ block.shopify_attributes }}{% endif %}>{{ block.settings.label | escape }}</a>{% endif %}
+  {% endfor %}
+{% endif %}

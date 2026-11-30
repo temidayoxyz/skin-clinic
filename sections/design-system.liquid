@@ -1,0 +1,113 @@
+{% assign visible_pages = section.settings.only_page | split: ',' %}
+{% if section.settings.only_page == blank or visible_pages contains page.handle %}
+<section class="section design-system">
+  <div class="container narrow">
+    <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+    <div class="rte">{{ section.settings.intro }}</div>
+    <h2 class="h3">Theme colors</h2>
+    <div class="design-swatches">
+      {% for block in section.blocks %}
+        <div class="token" {{ block.shopify_attributes }}>
+          {% liquid
+            assign color = block.settings.color
+            if block.settings.theme_setting != 'custom'
+              assign color = settings[block.settings.theme_setting]
+            endif
+          %}
+          <span style="background: {{ color }}"></span><div>{{ block.settings.label | escape }}<br><code>{{ color }}</code></div>
+        </div>
+      {% endfor %}
+    </div>
+    <h2 class="h3">Typography</h2>
+    <p class="h1">Display heading</p><p class="h2">Section heading</p><p class="h3">Subheading</p>
+    <p>Body text</p>
+    <h2 class="h3">Buttons</h2>
+    <a class="btn btn-dark" href="{{ routes.root_url }}">Primary button</a>
+    <a class="btn btn-outline" href="{{ routes.root_url }}">Secondary button</a>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Theme design system",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Design system"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "<p>These examples reflect the values in Theme settings.</p>"
+    },
+    {
+      "type": "text",
+      "id": "only_page",
+      "label": "Limit to these page handles"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "color",
+      "name": "Color swatch",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "select",
+          "id": "theme_setting",
+          "label": "Color source",
+          "default": "custom",
+          "options": [
+            {
+              "value": "custom",
+              "label": "Custom"
+            },
+            {
+              "value": "color_black",
+              "label": "Text"
+            },
+            {
+              "value": "color_background",
+              "label": "Background"
+            },
+            {
+              "value": "color_surface",
+              "label": "Surface"
+            },
+            {
+              "value": "color_line",
+              "label": "Border"
+            },
+            {
+              "value": "color_gray",
+              "label": "Secondary text"
+            },
+            {
+              "value": "color_red",
+              "label": "Sale"
+            }
+          ]
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Custom color",
+          "default": "#ffffff"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "main": {
+      "type": "journal-page",
+      "settings": {}
+    },
+    "instagram": {
+      "type": "instagram-feed",
+      "settings": {},
+      "blocks": {
+        "photo0": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgHoverFalse.jpg"
+          }
+        },
+        "photo1": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage.jpg"
+          }
+        },
+        "photo2": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage1.jpg"
+          }
+        },
+        "photo3": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage2.jpg"
+          }
+        },
+        "photo4": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "photo0",
+        "photo1",
+        "photo2",
+        "photo3",
+        "photo4"
+      ]
+    },
+    "newsletter": {
+      "type": "email-signup",
+      "settings": {
+        "fallback": "imgImageWrapper1.jpg"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "instagram",
+    "newsletter"
+  ]
+}

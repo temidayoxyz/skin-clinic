@@ -1,0 +1,124 @@
+{% assign visible_pages = section.settings.only_page | split: ',' %}
+{% if section.settings.only_page == blank or visible_pages contains page.handle %}
+{% assign config = section.settings %}
+<section class="hero">
+  {% if config.mobile_image %}
+    {% capture desktop_src %}{% if config.image %}{{ config.image | image_url: width: 2000 }}{% elsif config.fallback != 'none' %}{{ config.fallback | asset_url }}{% else %}{{ config.mobile_image | image_url: width: 1400 }}{% endif %}{% endcapture %}
+    {% assign hero_alt = config.image.alt | default: config.mobile_image.alt | default: config.alt %}
+    <picture>
+      <source media="(max-width: 749px)" srcset="{{ config.mobile_image | image_url: width: 700 }} 700w, {{ config.mobile_image | image_url: width: 1050 }} 1050w" sizes="100vw">
+      <img class="hero-image" src="{{ desktop_src | strip }}" width="1600" height="900" alt="{{ hero_alt | escape }}" fetchpriority="high">
+    </picture>
+  {% else %}
+    {% render 'theme-image', image: config.image, asset: config.fallback, alt: config.alt, class: 'hero-image', loading: 'eager' %}
+  {% endif %}
+  {% if config.shade %}<div class="hero-shade"></div>{% endif %}
+  <div class="container hero-inner">
+    <div class="hero-offer">
+      <div class="hero-text">
+        {% if config.eyebrow != blank %}<p class="eyebrow">{{ config.eyebrow | escape }}</p>{% endif %}
+        {% if config.heading != blank %}
+          {% if config.primary_heading %}<h1 class="hero-title">{{ config.heading | escape | newline_to_br }}</h1>
+          {% else %}<h2 class="hero-title">{{ config.heading | escape | newline_to_br }}</h2>{% endif %}
+        {% endif %}
+        {% if config.body != blank %}<div class="rte">{{ config.body }}</div>{% endif %}
+      </div>
+      {% if config.link != blank and config.button != blank %}<a class="btn btn-glass" href="{{ config.link }}">{{ config.button | escape }}</a>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Image hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Bundled image",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "imgHero.jpg",
+          "label": "Homepage hero"
+        },
+        {
+          "value": "imgImageWrapper.jpg",
+          "label": "Essence scene"
+        },
+        {
+          "value": "imgImageWrapper1.jpg",
+          "label": "Newsletter scene"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Image hero"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "checkbox",
+      "id": "primary_heading",
+      "label": "Use as page heading",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "shade",
+      "label": "Darken image",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "only_page",
+      "label": "Limit to these page handles"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image hero"
+    }
+  ]
+}
+{% endschema %}

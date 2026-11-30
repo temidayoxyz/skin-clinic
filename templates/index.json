@@ -1,0 +1,263 @@
+{
+  "sections": {
+    "hero": {
+      "type": "image-hero",
+      "settings": {
+        "fallback": "imgHero.jpg",
+        "eyebrow": "Discover Nature’s Finest Ingredients",
+        "heading": "Glow with nature’s finest,\nevery single day",
+        "link": "/collections/all",
+        "button": "Shop now",
+        "primary_heading": true
+      }
+    },
+    "bestsellers": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "Best sellers",
+        "collection": "skin-clinic",
+        "products": [
+          "face-toner",
+          "body-wash",
+          "body-serum",
+          "face-mask"
+        ]
+      }
+    },
+    "categories": {
+      "type": "category-cards",
+      "settings": {},
+      "blocks": {
+        "creams": {
+          "type": "category",
+          "settings": {
+            "title": "Creams",
+            "fallback": "imgImage4.jpg",
+            "collection": "creams",
+            "search_term": "cream"
+          }
+        },
+        "serums": {
+          "type": "category",
+          "settings": {
+            "title": "Serums",
+            "fallback": "imgImage5.jpg",
+            "collection": "serums",
+            "search_term": "serum"
+          }
+        },
+        "lotions": {
+          "type": "category",
+          "settings": {
+            "title": "Lotion",
+            "fallback": "imgImage6.jpg",
+            "collection": "lotions",
+            "search_term": "lotion"
+          }
+        }
+      },
+      "block_order": [
+        "creams",
+        "serums",
+        "lotions"
+      ]
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {
+        "collection": "skin-clinic",
+        "products": [
+          "face-toner",
+          "body-wash",
+          "body-serum",
+          "face-mask"
+        ]
+      }
+    },
+    "mask": {
+      "type": "image-text",
+      "settings": {
+        "fallback": "imgImage7.jpg",
+        "heading": "Hydrate & revitalize with our pure face mask",
+        "body": "<p>Indulge your skin with natural botanical extracts and oils.</p>",
+        "product": "face-mask",
+        "button": "Shop the face mask"
+      }
+    },
+    "journal": {
+      "type": "journal-featured",
+      "settings": {
+        "blog": "journal",
+        "heading": "From the journal"
+      },
+      "blocks": {
+        "routine": {
+          "type": "feature",
+          "settings": {
+            "title": "Tips for a natural skincare routine",
+            "fallback": "imgImage8.jpg",
+            "tags": "Tips, Guide"
+          }
+        },
+        "masks": {
+          "type": "feature",
+          "settings": {
+            "title": "Science behind effective face masks",
+            "fallback": "imgImage9.jpg",
+            "tags": "Science"
+          }
+        },
+        "ingredients": {
+          "type": "feature",
+          "settings": {
+            "title": "Ingredients for glowing skin explained",
+            "fallback": "imgImage10.jpg",
+            "tags": "Guide, Insight"
+          }
+        }
+      },
+      "block_order": [
+        "routine",
+        "masks",
+        "ingredients"
+      ]
+    },
+    "promotions": {
+      "type": "promotional-tiles",
+      "settings": {},
+      "blocks": {
+        "essence": {
+          "type": "tile",
+          "settings": {
+            "fallback": "imgImage11.jpg",
+            "heading": "Glow with nature’s best essence",
+            "product": "body-serum",
+            "button": "Shop the essence"
+          }
+        },
+        "gift": {
+          "type": "tile",
+          "settings": {
+            "fallback": "imgImage12.jpg",
+            "heading": "Gift the glow",
+            "product": "gift-card",
+            "button": "Get a gift card",
+            "light": true
+          }
+        }
+      },
+      "block_order": [
+        "essence",
+        "gift"
+      ]
+    },
+    "banner": {
+      "type": "product-banner",
+      "settings": {
+        "fallback": "imgImageWrapper.jpg",
+        "eyebrow": "Essence for a brighter complexion",
+        "heading": "Pure hydration in every drop",
+        "link": "/collections/all",
+        "button": "Shop now",
+        "product": "face-toner"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {},
+      "blocks": {
+        "sara": {
+          "type": "quote",
+          "settings": {
+            "name": "Sara J.",
+            "quote": "The Face Toner has transformed my morning routine with its natural hydration. Highly recommend!",
+            "product": "face-toner"
+          }
+        },
+        "helen": {
+          "type": "quote",
+          "settings": {
+            "name": "Helen D.",
+            "quote": "The Body Serum left my skin silky smooth after just one use.",
+            "product": "body-serum"
+          }
+        },
+        "kim": {
+          "type": "quote",
+          "settings": {
+            "name": "Kim W.",
+            "quote": "This Face Mask is a game-changer! My skin feels rejuvenated and looks brighter.",
+            "product": "face-mask"
+          }
+        }
+      },
+      "block_order": [
+        "sara",
+        "helen",
+        "kim"
+      ]
+    },
+    "instagram": {
+      "type": "instagram-feed",
+      "settings": {},
+      "blocks": {
+        "photo0": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgHoverFalse.jpg"
+          }
+        },
+        "photo1": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage.jpg"
+          }
+        },
+        "photo2": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage1.jpg"
+          }
+        },
+        "photo3": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage2.jpg"
+          }
+        },
+        "photo4": {
+          "type": "image",
+          "settings": {
+            "fallback": "imgInstagramImage3.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "photo0",
+        "photo1",
+        "photo2",
+        "photo3",
+        "photo4"
+      ]
+    },
+    "newsletter": {
+      "type": "email-signup",
+      "settings": {
+        "fallback": "imgImageWrapper1.jpg"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "bestsellers",
+    "categories",
+    "featured",
+    "mask",
+    "journal",
+    "promotions",
+    "banner",
+    "testimonials",
+    "instagram",
+    "newsletter"
+  ]
+}

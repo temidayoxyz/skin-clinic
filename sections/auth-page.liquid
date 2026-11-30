@@ -1,0 +1,85 @@
+{% liquid
+  assign login_id = 'Login-' | append: section.id
+  assign recover_id = 'Recover-' | append: section.id
+  assign register_id = 'Register-' | append: section.id
+  assign reset_id = 'Reset-' | append: section.id
+%}
+<section class="section auth-page">
+  <div class="container auth-box">
+    <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+    {% if section.settings.intro != blank %}<div class="rte">{{ section.settings.intro }}</div>{% endif %}
+    {% case template.name %}
+      {% when 'login' %}
+        <details id="recover">
+          <summary>{{ section.settings.recovery_link | escape }}</summary>
+          {% form 'recover_customer_password', id: recover_id %}
+            {{ form.errors | default_errors }}
+            {% if form.posted_successfully? %}<p role="status">Check your email for a reset link.</p>{% endif %}
+            <div class="field"><label for="{{ recover_id }}-email">Email address</label><input id="{{ recover_id }}-email" type="email" name="email" autocomplete="email" required></div>
+            <button class="btn btn-outline" type="submit">Send reset link</button>
+          {% endform %}
+        </details>
+        {% form 'customer_login', id: login_id %}
+          {{ form.errors | default_errors }}
+          <div class="field"><label for="{{ login_id }}-email">Email address</label><input id="{{ login_id }}-email" type="email" name="customer[email]" autocomplete="email" required></div>
+          <div class="field"><label for="{{ login_id }}-password">Password</label><input id="{{ login_id }}-password" type="password" name="customer[password]" autocomplete="current-password" required></div>
+          <button class="btn btn-dark" type="submit">{{ section.settings.button | escape }}</button>
+        {% endform %}
+        <p class="auth-switch"><a href="{{ routes.account_register_url }}">Create an account</a></p>
+      {% when 'register' %}
+        {% form 'create_customer', id: register_id %}
+          {{ form.errors | default_errors }}
+          <div class="field"><label for="{{ register_id }}-first">First name</label><input id="{{ register_id }}-first" name="customer[first_name]" value="{{ form.first_name | escape }}" autocomplete="given-name"></div>
+          <div class="field"><label for="{{ register_id }}-last">Last name</label><input id="{{ register_id }}-last" name="customer[last_name]" value="{{ form.last_name | escape }}" autocomplete="family-name"></div>
+          <div class="field"><label for="{{ register_id }}-email">Email address</label><input id="{{ register_id }}-email" type="email" name="customer[email]" value="{{ form.email | escape }}" autocomplete="email" required></div>
+          <div class="field"><label for="{{ register_id }}-password">Password</label><input id="{{ register_id }}-password" type="password" name="customer[password]" autocomplete="new-password" required></div>
+          <button class="btn btn-dark" type="submit">{{ section.settings.button | escape }}</button>
+        {% endform %}
+        <p class="auth-switch"><a href="{{ routes.account_login_url }}">Sign in</a></p>
+      {% when 'reset_password' %}
+        {% form 'reset_customer_password', id: reset_id %}
+          {{ form.errors | default_errors }}
+          <div class="field"><label for="{{ reset_id }}-password">New password</label><input id="{{ reset_id }}-password" type="password" name="customer[password]" autocomplete="new-password" required></div>
+          <div class="field"><label for="{{ reset_id }}-repeat">Confirm password</label><input id="{{ reset_id }}-repeat" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+          <button class="btn btn-dark" type="submit">{{ section.settings.button | escape }}</button>
+        {% endform %}
+    {% endcase %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Customer authentication",
+  "enabled_on": {
+    "templates": [
+      "customers/login",
+      "customers/register",
+      "customers/reset_password"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sign in"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Submit label",
+      "default": "Sign in"
+    },
+    {
+      "type": "text",
+      "id": "recovery_link",
+      "label": "Recovery link text",
+      "default": "Forgot password?"
+    }
+  ]
+}
+{% endschema %}

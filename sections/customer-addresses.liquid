@@ -1,0 +1,33 @@
+<section class="section"><div class="container narrow">
+  <h1 class="h1">{{ section.settings.heading | escape }}</h1>
+  <a href="{{ routes.account_url }}">Back to account</a>
+  {% paginate customer.addresses by 12 %}
+    {% for address in customer.addresses %}
+      <div class="account-card">
+        {% if customer.default_address.id == address.id %}<strong>Default address</strong>{% endif %}
+        {{ address | format_address }}
+        <details><summary>Edit address</summary>{% render 'customer-address-form', address: address, form_id: address.id %}</details>
+      </div>
+    {% endfor %}
+    {% if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif %}
+  {% endpaginate %}
+  <details><summary>Add an address</summary>{% render 'customer-address-form', address: customer.new_address, form_id: 'new' %}</details>
+</div></section>
+{% schema %}
+{
+  "name": "Customer addresses",
+  "enabled_on": {
+    "templates": [
+      "customers/addresses"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Addresses"
+    }
+  ]
+}
+{% endschema %}

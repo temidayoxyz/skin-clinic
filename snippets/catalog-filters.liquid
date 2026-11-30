@@ -1,0 +1,52 @@
+{% doc %}
+  Displays Shopify storefront filters and sorting.
+  @param {collection} collection - The active collection
+  @param {string} form_id - The unique form ID
+  @param {boolean} show_filters - Display collection filters
+  @param {boolean} show_sort - Display the sort selector
+{% enddoc %}
+{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+<form class="filters" action="{{ collection.url }}" method="get" id="{{ form_id }}">
+  {% if show_sort %}
+    <div class="field">
+      <label for="{{ form_id }}-sort">Sort by</label>
+      <select id="{{ form_id }}-sort" name="sort_by">
+        {% for option in collection.sort_options %}
+          <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  {% elsif collection.sort_by %}
+    <input type="hidden" name="sort_by" value="{{ collection.sort_by | escape }}">
+  {% endif %}
+  {% if show_filters %}
+    {% for filter in collection.filters %}
+      <details open>
+        <summary>{{ filter.label | escape }}</summary>
+        {% case filter.type %}
+          {% when 'boolean', 'list' %}
+            {% for value in filter.values %}
+              <label>
+                <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% elsif value.count == 0 %} disabled{% endif %}>
+                {{ value.label | escape }} ({{ value.count }})
+              </label>
+            {% endfor %}
+          {% when 'price_range' %}
+            {% assign max_price = filter.range_max | divided_by: 100.0 %}
+            <div class="field">
+              <label for="{{ form_id }}-min">Minimum price</label>
+              <input id="{{ form_id }}-min" type="number" min="0" max="{{ max_price }}" step="0.01" name="{{ filter.min_value.param_name }}"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
+            </div>
+            <div class="field">
+              <label for="{{ form_id }}-max">Maximum price</label>
+              <input id="{{ form_id }}-max" type="number" min="0" max="{{ max_price }}" step="0.01" name="{{ filter.max_value.param_name }}"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+            </div>
+        {% endcase %}
+      </details>
+    {% endfor %}
+  {% endif %}
+  <div class="filter-actions">
+    <button class="btn btn-outline" type="submit">Apply</button>
+    <a href="{{ collection.url }}">Clear</a>
+  </div>
+</form>

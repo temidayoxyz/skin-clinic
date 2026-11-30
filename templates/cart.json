@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "cart-page",
+      "settings": {
+        "continue_url": "/collections/all"
+      }
+    },
+    "recommendations": {
+      "type": "featured-products",
+      "settings": {
+        "heading": "You might also like",
+        "collection": "skin-clinic"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

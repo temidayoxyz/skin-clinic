@@ -1,0 +1,93 @@
+{% assign config = section.settings %}
+<section class="section banner-section">
+  <div class="container">
+    <div class="banner">
+      {% render 'theme-image', image: config.image, asset: config.fallback, alt: config.alt, class: 'banner-image', loading: 'lazy' %}
+      <div class="banner-offer">
+        <div class="hero-text">
+          {% if config.eyebrow != blank %}<p class="eyebrow">{{ config.eyebrow | escape }}</p>{% endif %}
+          <h2 class="h2">{{ config.heading | escape }}</h2>
+        </div>
+        {% if config.link != blank and config.button != blank %}<a class="btn btn-glass" href="{{ config.link }}">{{ config.button | escape }}</a>{% endif %}
+      </div>
+      {% if config.product != blank %}
+        <a class="banner-product" href="{{ config.product.url }}">
+          {% if config.product.featured_image %}{{ config.product.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+          <span><strong>{{ config.product.title | escape }}</strong>{% if config.product.compare_at_price > config.product.price %}<s>{{ config.product.compare_at_price | money }}</s>{% endif %}{{ config.product.price | money }}</span>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Product banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Bundled image",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "imgHero.jpg",
+          "label": "Homepage hero"
+        },
+        {
+          "value": "imgImageWrapper.jpg",
+          "label": "Essence scene"
+        },
+        {
+          "value": "imgImageWrapper1.jpg",
+          "label": "Newsletter scene"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Product banner"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product banner"
+    }
+  ]
+}
+{% endschema %}

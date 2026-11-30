@@ -1,0 +1,89 @@
+{% assign visible_pages = section.settings.only_page | split: ',' %}
+{% if section.settings.only_page == blank or visible_pages contains page.handle %}
+{% liquid
+  assign policy = blank
+  case page.handle
+    when 'shipping-policy'
+      assign policy = shop.shipping_policy
+    when 'return-policy'
+      assign policy = shop.refund_policy
+    when 'terms-of-service'
+      assign policy = shop.terms_of_service
+    when 'privacy-policy'
+      assign policy = shop.privacy_policy
+  endcase
+%}
+<section class="section legal-page">
+  <div class="container narrow">
+    <h1 class="h1">{{ section.settings.heading | default: page.title | escape }}</h1>
+    <div class="rte">
+      {% if section.settings.use_store_policy and policy.body != blank %}{{ policy.body }}
+      {% elsif page.handle == 'cookies-settings' and pages['your-privacy-choices'] != blank %}
+        <p><a class="btn btn-outline" href="{{ pages['your-privacy-choices'].url }}">Manage your privacy choices</a></p>
+      {% else %}
+        {% assign page_copy = page.content | strip_html | strip %}
+        {% if page_copy != blank and page_copy != 'Content coming soon.' %}{{ page.content }}
+        {% elsif section.settings.content != blank %}{{ section.settings.content }}
+        {% else %}<p>For more information, <a href="{{ pages['contact-us'].url }}">contact us</a>.</p>{% endif %}
+      {% endif %}
+    </div>
+    {% for block in section.blocks %}
+      <div class="rte" {{ block.shopify_attributes }}>
+        {% if block.settings.heading != blank %}<h2 class="h3">{{ block.settings.heading | escape }}</h2>{% endif %}
+        {{ block.settings.content }}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Policy content",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_store_policy",
+      "label": "Use the corresponding Shopify policy",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Fallback content"
+    },
+    {
+      "type": "text",
+      "id": "only_page",
+      "label": "Limit to these page handles"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "paragraph",
+      "name": "Policy paragraph",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,42 @@
+{% assign excluded = section.settings.exclude_handles | split: ',' %}
+{% unless excluded contains page.handle %}
+<section class="section page-section">
+  <div class="container narrow">
+    {% if section.settings.show_heading %}<h1 class="h1">{{ section.settings.heading | default: page.title | escape }}</h1>{% endif %}
+    <div class="rte">{{ page.content }}</div>
+  </div>
+</section>
+{% endunless %}
+{% schema %}
+{
+  "name": "Page content",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_heading",
+      "label": "Show title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "exclude_handles",
+      "label": "Page handles to hide, separated by commas"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page content"
+    }
+  ]
+}
+{% endschema %}

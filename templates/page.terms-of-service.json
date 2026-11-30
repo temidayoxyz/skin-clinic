@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "main": {
+      "type": "legal-page",
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "email-signup",
+      "settings": {
+        "fallback": "imgImageWrapper1.jpg"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "newsletter"
+  ]
+}

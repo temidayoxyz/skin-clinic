@@ -1,0 +1,41 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {},
+      "blocks": {
+        "shop": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Shop",
+            "url": "/collections/all"
+          }
+        },
+        "about": {
+          "type": "nav_link",
+          "settings": {
+            "label": "About us",
+            "url": "/pages/about-us"
+          }
+        },
+        "journal": {
+          "type": "nav_link",
+          "settings": {
+            "label": "Journal",
+            "url": "/blogs/journal"
+          }
+        }
+      },
+      "block_order": [
+        "shop",
+        "about",
+        "journal"
+      ]
+    }
+  },
+  "order": [
+    "header"
+  ]
+}

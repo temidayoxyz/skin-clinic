@@ -1,0 +1,156 @@
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {% if section.settings.logo %}{{ section.settings.logo | image_url: width: 360 | image_tag: class: 'footer-logo', alt: shop.name }}
+        {% else %}<img src="{{ 'imgColorDark.svg' | asset_url }}" width="160" height="24" alt="{{ shop.name | escape }}" class="footer-logo">{% endif %}
+      </a>
+      <div class="social-links">
+        {% if section.settings.instagram != blank %}<a href="{{ section.settings.instagram }}"><img src="{{ 'imgInstagram.svg' | asset_url }}" width="24" height="24" alt="Instagram"></a>{% endif %}
+        {% if section.settings.facebook != blank %}<a href="{{ section.settings.facebook }}"><img src="{{ 'imgFacebook.svg' | asset_url }}" width="24" height="24" alt="Facebook"></a>{% endif %}
+        {% if section.settings.youtube != blank %}<a href="{{ section.settings.youtube }}"><img src="{{ 'imgYoutube.svg' | asset_url }}" width="24" height="24" alt="YouTube"></a>{% endif %}
+      </div>
+    </div>
+    {% for block in section.blocks %}
+      <div class="footer-col" {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.heading | default: block.settings.menu.title | escape }}</h3>
+        {% if block.settings.menu != blank %}
+          {% for link in block.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+        {% else %}
+          {% for index in (1..5) %}
+            {% assign link_id = 'link_' | append: index %}
+            {% assign label_id = 'label_' | append: index %}
+            {% if block.settings[link_id] != blank and block.settings[label_id] != blank %}<a href="{{ block.settings[link_id] }}">{{ block.settings[label_id] | escape }}</a>{% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name | escape }}</span>
+    <div class="footer-legal">
+      {% if section.settings.legal_menu != blank %}
+        {% for link in section.settings.legal_menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+      {% else %}
+        {% for policy in shop.policies %}
+          {% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endif %}
+        {% endfor %}
+        {% if shop.terms_of_service == blank and pages['terms-of-service'] != blank %}<a href="{{ pages['terms-of-service'].url }}">Terms of service</a>{% endif %}
+        {% if shop.privacy_policy == blank and pages['privacy-policy'] != blank %}<a href="{{ pages['privacy-policy'].url }}">Privacy policy</a>{% endif %}
+        {% if pages['cookies-settings'] != blank %}<a href="{{ pages['cookies-settings'].url }}">Cookies settings</a>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright name",
+      "default": "Skin—Clinic"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "facebook",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "youtube",
+      "label": "YouTube"
+    },
+    {
+      "type": "link_list",
+      "id": "legal_menu",
+      "label": "Legal menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Shopify menu"
+        },
+        {
+          "type": "text",
+          "id": "label_1",
+          "label": "Link 1 label"
+        },
+        {
+          "type": "url",
+          "id": "link_1",
+          "label": "Link 1"
+        },
+        {
+          "type": "text",
+          "id": "label_2",
+          "label": "Link 2 label"
+        },
+        {
+          "type": "url",
+          "id": "link_2",
+          "label": "Link 2"
+        },
+        {
+          "type": "text",
+          "id": "label_3",
+          "label": "Link 3 label"
+        },
+        {
+          "type": "url",
+          "id": "link_3",
+          "label": "Link 3"
+        },
+        {
+          "type": "text",
+          "id": "label_4",
+          "label": "Link 4 label"
+        },
+        {
+          "type": "url",
+          "id": "link_4",
+          "label": "Link 4"
+        },
+        {
+          "type": "text",
+          "id": "label_5",
+          "label": "Link 5 label"
+        },
+        {
+          "type": "url",
+          "id": "link_5",
+          "label": "Link 5"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5
+}
+{% endschema %}
