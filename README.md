@@ -2,6 +2,8 @@
 
 An open-source Shopify Online Store 2.0 theme for skincare and beauty brands. It includes editable homepage merchandising, collection filters, product galleries and variants, a shopping bag, search, a journal, and customer support templates.
 
+[Skin Clinic storefront preview](https://skin-clinic-free.myshopify.com/) · Visitor password `12345`
+
 **[Download the Shopify theme ZIP](https://github.com/temidayoxyz/skin-clinic/releases/latest/download/skin-clinic-shopify-theme.zip)** · [Release notes](https://github.com/temidayoxyz/skin-clinic/releases/latest)
 
 ## Install on Shopify
