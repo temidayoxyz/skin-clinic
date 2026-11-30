@@ -6,7 +6,7 @@
 {% enddoc %}
 <article class="article-card">
   {% if article.image %}
-    <a href="{{ article.url }}" aria-label="{{ article.title | escape }}">{{ article.image | image_url: width: 720 | image_tag: widths: '320, 480, 720', loading: 'lazy', alt: article.image.alt }}</a>
+    <a class="article-card-media" href="{{ article.url }}" aria-label="{{ article.title | escape }}">{{ article.image | image_url: width: 720 | image_tag: widths: '320, 480, 720', loading: 'lazy', alt: article.image.alt }}</a>
   {% endif %}
   {% if show_tags and article.tags.size > 0 %}
     <div class="article-badges">{% for tag in article.tags limit: 3 %}<span class="badge-muted">{{ tag | escape }}</span>{% endfor %}</div>

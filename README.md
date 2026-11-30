@@ -29,6 +29,7 @@ Captured from the theme templates with sample skincare products and content.
 | --- | --- |
 | [Campaign hero](docs/screenshots/hero.jpg) | [Image with text](docs/screenshots/image-and-text.jpg) |
 | [Square gallery](docs/screenshots/gallery.jpg) | [Newsletter](docs/screenshots/newsletter.jpg) |
+| [Featured journal](docs/screenshots/journal-featured.jpg) | |
 
 ## Development
 

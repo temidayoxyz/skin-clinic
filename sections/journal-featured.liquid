@@ -15,7 +15,11 @@
                 {% render 'journal-card', article: block.settings.article, show_tags: section.settings.show_tags, link_label: section.settings.link_label %}
               {% else %}
                 <article class="article-card">
-                  {% render 'theme-image', image: block.settings.image, asset: block.settings.fallback, alt: block.settings.alt %}
+                  {% if block.settings.image != blank or block.settings.fallback != blank and block.settings.fallback != 'none' %}
+                    <div class="article-card-media">
+                      {% render 'theme-image', image: block.settings.image, asset: block.settings.fallback, alt: block.settings.alt %}
+                    </div>
+                  {% endif %}
                   {% if section.settings.show_tags and block.settings.tags != blank %}
                     {% assign tags = block.settings.tags | split: ',' %}
                     <div class="article-badges">{% for tag in tags %}<span class="badge-muted">{{ tag | strip | escape }}</span>{% endfor %}</div>
